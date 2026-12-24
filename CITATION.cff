@@ -10,7 +10,7 @@ authors:
   - family-names: "QQZping"
     given-names: ""
     alias: "QQZping"
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/QQZping/jpeg-atlas"
