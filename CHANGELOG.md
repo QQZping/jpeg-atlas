@@ -3,6 +3,21 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- `jpeg_atlas.transforms.lossless`: lossless DCT-domain transforms —
+  `flip_horizontal`, `flip_vertical`, `transpose`, `transverse`, `rotate_90`,
+  `rotate_180`, `rotate_270`, `crop` and `transcode`.
+- Geometry validation (`TransformError`) requiring MCU-perfect dimensions for
+  geometric transforms and MCU-aligned rectangles for cropping.
+- 31 additional tests: pixel-exact equivalence with `numpy.rot90`/flips/slices,
+  quantisation-table transposition, 4x rotate identity, metadata preservation.
+
+### Notes
+- Transposing an image also transposes its quantisation tables, because the
+  Annex K luma table is asymmetric.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
