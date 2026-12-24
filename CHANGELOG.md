@@ -3,6 +3,20 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.7.0] - 2026-12-24
+
+### Added
+- `benchmarks/run_codec_bench.py`: 60-case rate-distortion sweep against
+  libjpeg/Pillow (size ratio, PSNR gap, pixel agreement, timings).
+- `benchmarks/run_transform_bench.py`: lossless transform exactness, speed-up
+  and generation-loss comparison against the pixel re-encoding route.
+- `benchmarks/run_forensics_bench.py`: quantisation-table recovery rates,
+  double-JPEG FPR/TPR/ROC-AUC, block-grid detection accuracy.
+- `benchmarks/run_jepa_bench.py`: 5-seed collapse experiment.
+- `benchmarks/run_all.py`: runs everything, writes
+  `benchmarks/results/*.json` and `reports/report.md`.
+- Committed full-run results under `benchmarks/results/` and `reports/report.md`.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added
