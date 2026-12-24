@@ -11,7 +11,7 @@ The package is organised in five layers:
 
 from __future__ import annotations
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 from .core.decoder import decode, parse, reconstruct  # noqa: E402
 from .core.encoder import encode  # noqa: E402

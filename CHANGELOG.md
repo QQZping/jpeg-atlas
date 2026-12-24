@@ -3,6 +3,17 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.6.0] - 2026-12-24
+
+### Added
+- `jpeg_atlas.cli`: `jpeg-atlas` command line interface with subcommands
+  `info`, `decode`, `encode`, `transform`, `crop`, `transcode`, `estimate`,
+  `inspect`, `doublejpeg`, `ela`, `strip`, `jepa`, `report` and `demo`.
+- `jpeg_atlas.pnm`: dependency-free PNM (P5/P6) reader/writer; PNG/BMP via
+  Pillow when installed.
+- `__main__.py` entry point and the `jpeg-atlas` console script.
+- 20 cli/PNM tests (176 total).
+
 ## [0.5.0] - 2026-12-24
 
 ### Added
