@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use jpeg-atlas in research or teaching, please cite it as below."
+title: "jpeg-atlas: a from-scratch JPEG workbench"
+abstract: >-
+  A pure Python/NumPy implementation of the baseline JPEG codec together with
+  lossless DCT-domain transforms, forensic analysis tools, image quality
+  metrics and a JEPA-style latent prediction sandbox on DCT blocks.
+type: software
+authors:
+  - family-names: "QQZping"
+    given-names: ""
+    alias: "QQZping"
+version: "0.1.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/QQZping/jpeg-atlas"
+keywords:
+  - jpeg
+  - dct
+  - huffman coding
+  - image compression
+  - digital forensics
+  - jepa

@@ -1,0 +1,86 @@
+# jpeg-atlas
+
+**From-scratch JPEG in pure Python + NumPy.** A spec-faithful baseline codec, a
+lossless DCT-domain transform engine, forensic analysis tools, quality metrics
+and a small JEPA-style latent-prediction sandbox on JPEG blocks.
+
+> **Version:** 0.1.0 — the baseline codec (encoder, decoder, container) is in
+> place and validated against libjpeg via Pillow. Later releases add lossless
+> transforms, forensics, quality metrics, the JEPA bridge, benchmarks, a CLI
+> and an HTML lab.
+
+---
+
+## Why
+
+JPEG is the most deployed image format in history, and almost nobody who uses
+it has written one. `jpeg-atlas` writes it from the specification:
+
+- **no image library in the codec path** — the baseline encoder/decoder are
+  built from the ITU-T T.81 tables, equations and bit-level rules directly on
+  NumPy arrays;
+- **Pillow is a test oracle, not a dependency** — interoperability is checked
+  against libjpeg (pixel deltas within rounding of the IDCT / colour
+  conversion, byte streams mutually decodable);
+- **coefficients are first-class** — parsing gives you quantised DCT blocks,
+  not pixels, so the same engine drives lossless transforms, forensics and the
+  JEPA experiments.
+
+## What is inside (v0.1.0)
+
+| Module | Contents |
+| --- | --- |
+| `jpeg_atlas.core.tables` | Zigzag scan order, Annex K.1 quantisation tables, Annex K.3 Huffman tables (BITS/HUFFVAL) |
+| `jpeg_atlas.core.dct` | Orthonormal 8×8 DCT-II / IDCT-III, round-half-away quantisation, dequantisation |
+| `jpeg_atlas.core.bitstream` | MSB-first bit writer/reader with 0xFF stuffing, fill bytes, restart-marker consumption |
+| `jpeg_atlas.core.huffman` | Canonical Huffman code construction, DHT serialisation/parsing, symbol coding |
+| `jpeg_atlas.core.markers` | Marker constants, segment builder, segment iterator |
+| `jpeg_atlas.core.color` | JFIF RGB ↔ YCbCr (full range) |
+| `jpeg_atlas.core.entropy` | Block-level DC/AC entropy coding (amplitude categories, ZRL, EOB) |
+| `jpeg_atlas.core.encoder` | Baseline sequential encoder: RGB/grey → JPEG, 4:4:4 … 4:1:1, IJG quality scale, restart intervals |
+| `jpeg_atlas.core.decoder` | Baseline sequential decoder: JPEG → coefficients → pixels, bilinear/nearest upsampling |
+| `jpeg_atlas.core.container` | `JpegFile` model, DQT/SOF/SOS/JFIF/Adobe parsers, lossless re-serialisation |
+
+## Quick start
+
+```python
+import numpy as np
+import jpeg_atlas as ja
+
+data = ja.encode(image, quality=80, subsampling="420")   # numpy uint8 RGB -> bytes
+img = ja.decode(data)                                     # bytes -> numpy uint8 RGB
+
+jf = ja.parse(data)                                       # coefficients, tables, metadata
+print(jf.summary())
+blocks = jf.coefficients[0]                               # (ny, nx, 8, 8) quantised DCT blocks
+```
+
+## Validation
+
+```bash
+python -m unittest discover -s tests -t . -v
+```
+
+49 tests cover table integrity, DCT identities (orthonormality, Parseval),
+bit-level I/O, Huffman coding, encoder/decoder behaviour and interoperability
+with libjpeg:
+
+- our streams decode in Pillow and Pillow streams decode here, with mean
+  absolute pixel difference ≈ 0.4/255 and max ≤ 2;
+- PSNR of our decode matches Pillow's within 0.25 dB;
+- coefficient-level round trips are bit-exact through the Huffman coder;
+- restart intervals, greyscale, odd / 1-pixel dimensions and 4:4:4–4:1:1
+  sampling are covered.
+
+## Limits (honest scope)
+
+- baseline sequential only (SOF0/SOF1); progressive streams are rejected with
+  a clear error;
+- 8-bit precision, 1 or 3 components;
+- floats, not libjpeg's integer IDCT, so decodes agree to ±1–2 LSB. Chroma
+  upsampling is bilinear on the integer-factor grid; 4:1:1 differs more from
+  libjpeg's replication filter than 4:2:0/4:2:2 do.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
