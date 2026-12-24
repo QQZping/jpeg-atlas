@@ -4,10 +4,9 @@
 lossless DCT-domain transform engine, forensic analysis tools, quality metrics
 and a small JEPA-style latent-prediction sandbox on JPEG blocks.
 
-> **Version:** 0.1.0 — the baseline codec (encoder, decoder, container) is in
-> place and validated against libjpeg via Pillow. Later releases add lossless
-> transforms, forensics, quality metrics, the JEPA bridge, benchmarks, a CLI
-> and an HTML lab.
+> **Version:** 0.2.0 — baseline codec plus the lossless DCT-domain transform
+> engine. Later releases add forensics, quality metrics, the JEPA bridge,
+> benchmarks, a CLI and an HTML lab.
 
 ---
 
@@ -40,6 +39,7 @@ it has written one. `jpeg-atlas` writes it from the specification:
 | `jpeg_atlas.core.encoder` | Baseline sequential encoder: RGB/grey → JPEG, 4:4:4 … 4:1:1, IJG quality scale, restart intervals |
 | `jpeg_atlas.core.decoder` | Baseline sequential decoder: JPEG → coefficients → pixels, bilinear/nearest upsampling |
 | `jpeg_atlas.core.container` | `JpegFile` model, DQT/SOF/SOS/JFIF/Adobe parsers, lossless re-serialisation |
+| `jpeg_atlas.transforms.lossless` | Lossless coefficient-domain flip / transpose / rotate / crop, DCT-domain transcoding (`transcode`) |
 
 ## Quick start
 
