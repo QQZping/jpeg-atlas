@@ -4,9 +4,16 @@
 lossless DCT-domain transform engine, forensic analysis tools, quality metrics
 and a small JEPA-style latent-prediction sandbox on JPEG blocks.
 
-> **Version:** 0.4.0 — baseline codec, lossless DCT-domain transforms, quality
-> metrics and forensic analysis. Later releases add the JEPA bridge,
-> benchmarks, a CLI and an HTML lab.
+> **Version:** 0.5.0 — baseline codec, lossless DCT-domain transforms, quality
+> metrics, forensic analysis and the JEPA-style latent prediction sandbox.
+> Later releases add benchmarks, a CLI and an HTML lab.
+
+> **Naming note.** JEPA (*Joint Embedding Predictive Architecture*, LeCun 2022)
+> is not JPEG (*Joint Photographic Experts Group*). The December 2026 Zhejiang
+> University story making the rounds is about JEPA. See
+> [docs/research/zju-jepa-and-jpeg.md](docs/research/zju-jepa-and-jpeg.md) for
+> a sourced timeline of that story and what the sandbox in `jpeg_atlas.jepa`
+> does (and does not) claim.
 
 ---
 
@@ -46,6 +53,8 @@ it has written one. `jpeg-atlas` writes it from the specification:
 | `jpeg_atlas.forensics.double_jpeg` | Benford first-digit statistics, periodic lattice-gap (comb) double-compression indicator |
 | `jpeg_atlas.forensics.ela` | Error level analysis, blockiness profile, 8-pixel grid phase detection |
 | `jpeg_atlas.forensics.metadata` | EXIF/TIFF parser (both byte orders), thumbnail extraction, lossless metadata stripping |
+| `jpeg_atlas.jepa` | Masked DCT-block latent prediction sandbox: NumPy MLPs with manual gradients, EMA target encoder, VICReg/SADL-inspired anti-collapse terms, rank and probe diagnostics |
+| `docs/research/zju-jepa-and-jpeg.md` | Sourced research notes on the December 2026 Zhejiang University "solved JEPA" story and the JEPA/JPEG distinction |
 
 ## Quick start
 
