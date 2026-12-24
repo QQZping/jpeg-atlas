@@ -3,6 +3,20 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [1.0.0] - 2026-12-24
+
+### Added
+- Full documentation: `docs/tutorials.md`, `docs/api.md`, `docs/formulas.md`,
+  `docs/adr/README.md` (six architecture decision records) and
+  `docs/ROADMAP.md`.
+- Rewritten README with a single consolidated feature table, validation
+  highlights and documentation index.
+
+### Notes
+- 1.0.0 marks a stable public API for the `core`, `transforms`, `quality`,
+  `forensics`, `jepa`, `cli` and `lab` modules. Progressive JPEG, arithmetic
+  coding and optimised Huffman tables remain future work (see `docs/ROADMAP.md`).
+
 ## [0.8.0] - 2026-12-24
 
 ### Added
