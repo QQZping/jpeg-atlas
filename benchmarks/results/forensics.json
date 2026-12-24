@@ -5,7 +5,7 @@
     "numpy": "2.5.5",
     "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
     "pillow": "13.0.0",
-    "jpeg_atlas": "0.6.0"
+    "jpeg_atlas": "0.7.0"
   },
   "qtables": {
     "summary": {

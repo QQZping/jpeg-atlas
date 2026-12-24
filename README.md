@@ -4,9 +4,9 @@
 lossless DCT-domain transform engine, forensic analysis tools, quality metrics
 and a small JEPA-style latent-prediction sandbox on JPEG blocks.
 
-> **Version:** 0.6.0 — baseline codec, lossless DCT-domain transforms, quality
-> metrics, forensic analysis, the JEPA-style latent prediction sandbox and a
-> command line interface. Later releases add benchmarks and an HTML lab.
+> **Version:** 0.7.0 — codec, lossless transforms, quality metrics, forensics,
+> JEPA sandbox, CLI, benchmarks and a generated report. Next: the single-file
+> HTML lab, full docs and the 1.0 release.
 
 > **Naming note.** JEPA (*Joint Embedding Predictive Architecture*, LeCun 2022)
 > is not JPEG (*Joint Photographic Experts Group*). The December 2026 Zhejiang
@@ -56,6 +56,7 @@ it has written one. `jpeg-atlas` writes it from the specification:
 | `jpeg_atlas.jepa` | Masked DCT-block latent prediction sandbox: NumPy MLPs with manual gradients, EMA target encoder, VICReg/SADL-inspired anti-collapse terms, rank and probe diagnostics |
 | `docs/research/zju-jepa-and-jpeg.md` | Sourced research notes on the December 2026 Zhejiang University "solved JEPA" story and the JEPA/JPEG distinction |
 | `jpeg_atlas.cli` / `jpeg_atlas.pnm` | `jpeg-atlas` CLI (info, encode, decode, transform, crop, transcode, estimate, inspect, doublejpeg, ela, strip, jepa, demo) and dependency-free PNM I/O |
+| `benchmarks/` | Codec, transform, forensics and JEPA benchmarks; `run_all.py` writes JSON results and `reports/report.md` |
 
 ## Quick start
 
