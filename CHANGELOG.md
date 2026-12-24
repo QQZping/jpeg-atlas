@@ -3,6 +3,26 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.4.0] - 2026-12-24
+
+### Added
+- `jpeg_atlas.forensics.qtables`: per-position quantisation-table estimation
+  from decoded pixels, IJG quality recovery, table match statistics.
+- `jpeg_atlas.forensics.double_jpeg`: Benford first-digit statistics and a
+  periodic lattice-gap ("comb") detector for coarse-then-fine double
+  compression, with a calibrated threshold and supporting sample counts.
+- `jpeg_atlas.forensics.ela`: error level analysis map/image/stats, blocking
+  grid phase estimation, blockiness metrics.
+- `jpeg_atlas.forensics.metadata`: EXIF/TIFF reader for both byte orders
+  (IFD0, Exif sub-IFD, IFD1 thumbnail), metadata report, lossless metadata
+  stripping.
+- 29 additional tests, including a hand-built EXIF fixture in little and big
+  endian.
+
+### Notes
+- Double-JPEG detection is documented as a calibrated indicator, not proof:
+  re-saving at the same quality is idempotent and leaves no lattice gap.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added

@@ -4,9 +4,9 @@
 lossless DCT-domain transform engine, forensic analysis tools, quality metrics
 and a small JEPA-style latent-prediction sandbox on JPEG blocks.
 
-> **Version:** 0.3.0 — baseline codec, lossless DCT-domain transforms and
-> quality metrics. Later releases add forensics, the JEPA bridge, benchmarks,
-> a CLI and an HTML lab.
+> **Version:** 0.4.0 — baseline codec, lossless DCT-domain transforms, quality
+> metrics and forensic analysis. Later releases add the JEPA bridge,
+> benchmarks, a CLI and an HTML lab.
 
 ---
 
@@ -42,6 +42,10 @@ it has written one. `jpeg-atlas` writes it from the specification:
 | `jpeg_atlas.transforms.lossless` | Lossless coefficient-domain flip / transpose / rotate / crop, DCT-domain transcoding (`transcode`) |
 | `jpeg_atlas.quality.metrics` | MSE, RMSE, MAE, PSNR, SSIM, SSIM map, MS-SSIM |
 | `jpeg_atlas.quality.scale` | IJG quality helpers, bits-per-pixel, compression ratio, table entropy/energy |
+| `jpeg_atlas.forensics.qtables` | Quantisation-table estimation from pixels, IJG quality recovery |
+| `jpeg_atlas.forensics.double_jpeg` | Benford first-digit statistics, periodic lattice-gap (comb) double-compression indicator |
+| `jpeg_atlas.forensics.ela` | Error level analysis, blockiness profile, 8-pixel grid phase detection |
+| `jpeg_atlas.forensics.metadata` | EXIF/TIFF parser (both byte orders), thumbnail extraction, lossless metadata stripping |
 
 ## Quick start
 
