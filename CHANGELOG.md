@@ -3,6 +3,24 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.5.0] - 2026-12-24
+
+### Added
+- `jpeg_atlas.jepa.data`: synthetic 8x8 DCT-block scenes (4 blocks, 8 texture
+  classes, independent per-block phase), DCT feature extraction, larger scene
+  dataset for the lab.
+- `jpeg_atlas.jepa.model`: NumPy-only two-layer MLPs with hand-derived
+  back-propagation, EMA target encoder, predictor, Adam, VICReg-style
+  variance/covariance gradients, a supply-demand inspired ("SADL-influenced")
+  spread penalty, effective rank and ridge linear probe.
+- `jpeg_atlas.jepa.experiment`: reproducible multi-seed comparison of four
+  training variants with per-seed history and aggregated summaries.
+- `docs/research/zju-jepa-and-jpeg.md`: research notes on the December 2026
+  Zhejiang University "solved JEPA" story — timeline, what is verified vs
+  claimed, why JEPA is not JPEG, and how the sandbox relates to it.
+- 22 tests including finite-difference gradient checks for the MLP and every
+  regulariser term.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added
