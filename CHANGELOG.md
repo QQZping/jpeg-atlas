@@ -3,6 +3,20 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.3.0] - 2026-12-24
+
+### Added
+- `jpeg_atlas.quality.metrics`: MSE / RMSE / MAE / PSNR, SSIM (11x11 Gaussian
+  window, sample covariance), MS-SSIM over a dyadic pyramid.
+- `jpeg_atlas.quality.scale`: IJG quality scale helpers, quality estimation
+  from a parsed file, bits-per-pixel, compression ratio, table entropy/energy.
+- 25 additional tests, including a naive nested-loop SSIM reference used to
+  validate the vectorised implementation.
+
+### Notes
+- SSIM is validated against a direct, unoptimised implementation written in
+  the test-suite (`tests/test_quality.py::_naive_ssim_single`).
+
 ## [0.2.0] - 2026-12-24
 
 ### Added
