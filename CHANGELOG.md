@@ -3,6 +3,16 @@
 All notable changes to `jpeg-atlas` are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and keeps one section per release.
 
+## [0.8.0] - 2026-12-24
+
+### Added
+- `jpeg_atlas.lab`: `build_dashboard()` renders the benchmark results into a
+  single self-contained HTML file with hand-built SVG line/bar/strip charts,
+  six sections and a sourced timeline of the 2026 ZJU story.
+- `reports/dashboard.html`: committed build of the full benchmark run
+  (no external assets, fonts or scripts).
+- 14 lab/chart tests (190 total).
+
 ## [0.7.0] - 2026-12-24
 
 ### Added
